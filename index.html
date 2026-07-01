@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junaid — AI WhatsApp Automation for Local Businesses</title>
+<style>
+  :root{
+    --ink:#151312;
+    --paper:#ECE7DE;
+    --wa-green:#3FA34D;
+    --wa-green-dim:#2C7A3A;
+    --amber:#C9773A;
+    --line:#3a3632;
+    --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --serif: 'Fraunces', Georgia, serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--mono);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(21,19,18,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .logo{font-weight:700; font-size:14px; letter-spacing:0.5px;}
+  .logo span{color:var(--wa-green);}
+  nav .links{display:flex; gap:28px; font-size:13px; opacity:0.85;}
+  nav .links a:hover{color:var(--wa-green);}
+  .status{
+    display:flex; align-items:center; gap:6px;
+    font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.7;
+  }
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--wa-green); box-shadow:0 0 8px var(--wa-green); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:88px 0 64px; border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .eyebrow{
+    font-size:12px; color:var(--wa-green); letter-spacing:2px; text-transform:uppercase;
+    margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--wa-green);}
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:52px; line-height:1.06;
+    letter-spacing:-0.5px; color:var(--paper);
+  }
+  h1 em{font-style:italic; color:var(--amber); font-weight:600;}
+  .sub{
+    margin-top:22px; font-size:15px; color:#b9b3a8; max-width:460px; line-height:1.7;
+  }
+  .hero-ctas{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; font-weight:500;
+    padding:13px 22px; border-radius:2px; cursor:pointer; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; transition:all .15s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--wa-green); color:#0d1a0f;}
+  .btn-primary:hover{background:#4fc161;}
+  .btn-ghost{border-color:var(--line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--paper);}
+
+  /* phone mockup */
+  .phone{
+    background:#0e0d0c; border:1px solid var(--line); border-radius:22px;
+    padding:14px; box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .phone-screen{
+    background:#0a1611; border-radius:12px; overflow:hidden;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(63,163,77,0.05), transparent 40%);
+  }
+  .phone-bar{
+    background:#1b2b1e; padding:12px 16px; display:flex; align-items:center; gap:10px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+  .avatar{
+    width:30px; height:30px; border-radius:50%; background:var(--amber);
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#1c1310;
+    font-family:var(--serif);
+  }
+  .phone-bar .who{font-size:12px;}
+  .phone-bar .who b{display:block; font-size:12.5px;}
+  .phone-bar .who span{font-size:10px; color:var(--wa-green); opacity:0.9;}
+  .chat{padding:16px; display:flex; flex-direction:column; gap:10px; min-height:280px;}
+  .bubble{
+    max-width:78%; padding:9px 12px; border-radius:9px; font-size:12.5px; line-height:1.5;
+    animation:rise .5s ease both;
+  }
+  .in{background:#1e1d1c; align-self:flex-start; border-top-left-radius:2px; color:#e8e4dc;}
+  .out{background:var(--wa-green-dim); align-self:flex-end; border-top-right-radius:2px; color:#eafbee;}
+  .bubble small{display:block; margin-top:4px; font-size:9px; opacity:0.55; text-align:right;}
+  @keyframes rise{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  .bubble:nth-child(1){animation-delay:.1s;}
+  .bubble:nth-child(2){animation-delay:.5s;}
+  .bubble:nth-child(3){animation-delay:.9s;}
+  .bubble:nth-child(4){animation-delay:1.3s;}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:72px 0; border-bottom:1px solid var(--line);}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:40px; flex-wrap:wrap; gap:10px;}
+  .section-head h2{font-family:var(--serif); font-size:30px; font-weight:600;}
+  .section-head .tag{font-size:11px; color:#8a8479; letter-spacing:1px; text-transform:uppercase;}
+
+  .stack-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .stack-item{background:var(--ink); padding:24px 20px;}
+  .stack-item .k{font-size:10px; color:var(--wa-green); text-transform:uppercase; letter-spacing:1px;}
+  .stack-item .v{font-family:var(--serif); font-size:18px; margin-top:8px;}
+
+  .flow{counter-reset:step; display:flex; flex-direction:column;}
+  .step{
+    display:grid; grid-template-columns:70px 1fr; gap:24px; padding:24px 0;
+    border-top:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:1px solid var(--line);}
+  .step .num{counter-increment:step; font-family:var(--serif); font-size:13px; color:var(--amber);}
+  .step .num::before{content: counter(step, decimal-leading-zero);}
+  .step h3{font-size:15px; margin-bottom:6px; color:var(--paper);}
+  .step p{font-size:13px; color:#a49e92; max-width:520px;}
+
+  .proof{
+    background:#1a1816; border:1px solid var(--line); padding:32px; border-radius:2px;
+    display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center;
+  }
+  .proof .badge{
+    width:52px; height:52px; border-radius:50%; background:var(--amber);
+    display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:700;
+    color:#1c1310; font-size:18px;
+  }
+  .proof h3{font-size:16px; margin-bottom:4px;}
+  .proof p{font-size:13px; color:#a49e92;}
+
+  footer{padding:48px 0; }
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .f-links{display:flex; gap:20px; font-size:13px;}
+  footer .f-links a:hover{color:var(--wa-green);}
+  .copy{font-size:11px; color:#6b6558;}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    h1{font-size:38px;}
+    .stack-grid{grid-template-columns:repeat(2,1fr);}
+    nav .links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">JUNAID<span>.dev</span></div>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#stack">Stack</a>
+    </div>
+    <div class="status"><span class="dot"></span> Building in Dehradun</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Custom Apps · Websites · AI Chatbots</div>
+      <h1>I build <em>WhatsApp bots</em><br>that run your shop<br>while you run it too.</h1>
+      <p class="sub">
+        We design and build custom apps, websites, and AI chatbots for local
+        businesses — like this WhatsApp bot, powered by Node.js + Groq's
+        Llama 3.1, wired straight into WhatsApp Cloud API. An AI front desk
+        that answers customers, takes orders, and never sleeps — no app to
+        install, no number to save.
+      </p>
+      <div class="hero-ctas">
+        <a href="#work" class="btn btn-primary">See it in action ↓</a>
+        <a href="https://wa.me/" class="btn btn-ghost">Message on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="phone" id="work">
+      <div class="phone-screen">
+        <div class="phone-bar">
+          <div class="avatar">JB</div>
+          <div class="who">
+            <b>Junaid Bakery</b>
+            <span>● online — AI assistant</span>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="bubble in">Do you have birthday cakes for tomorrow?<small>10:41</small></div>
+          <div class="bubble out">Yes! We can do a 1kg chocolate or red velvet cake by tomorrow evening. Any custom message on it?<small>10:41 ✓✓</small></div>
+          <div class="bubble in">Chocolate, and write "Happy Birthday Aisha"<small>10:42</small></div>
+          <div class="bubble out">Noted — 1kg chocolate cake, "Happy Birthday Aisha", ready by 6 PM tomorrow. That'll be ₹650. Confirm order?<small>10:42 ✓✓</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we build</h2>
+      <div class="tag">Services</div>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="k">01</div><div class="v">Custom Apps</div></div>
+      <div class="stack-item"><div class="k">02</div><div class="v">Websites</div></div>
+      <div class="stack-item"><div class="k">03</div><div class="v">AI Chatbots</div></div>
+      <div class="stack-item"><div class="k">04</div><div class="v">WhatsApp Automation</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a bot goes live</h2>
+      <div class="tag">Process</div>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <div class="num"></div>
+        <div><h3>Understand the shop</h3><p>Menu, prices, order flow, FAQs — whatever your customers actually ask, gets mapped first.</p></div>
+      </div>
+      <div class="step">
+        <div class="num"></div>
+        <div><h3>Wire the AI brain</h3><p>Groq's Llama 3.1 is trained on your business context so replies sound like you, not a generic bot.</p></div>
+      </div>
+      <div class="step">
+        <div class="num"></div>
+        <div><h3>Connect WhatsApp Cloud API</h3><p>Customers message your existing business number. No new app, no new habit to build.</p></div>
+      </div>
+      <div class="step">
+        <div class="num"></div>
+        <div><h3>Deploy and hand over</h3><p>Hosted, monitored, and modular — so the same setup can be replicated for the next shop in days, not weeks.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What it's built on</h2>
+      <div class="tag">Stack</div>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="k">Backend</div><div class="v">Node.js + Express</div></div>
+      <div class="stack-item"><div class="k">Model</div><div class="v">Groq · Llama 3.1</div></div>
+      <div class="stack-item"><div class="k">Channel</div><div class="v">WhatsApp Cloud API</div></div>
+      <div class="stack-item"><div class="k">Architecture</div><div class="v">Modular, per-client</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="proof">
+      <div class="badge">JB</div>
+      <div>
+        <h3>First client: Junaid Bakery</h3>
+        <p>The bot's proving ground — live on a real bakery's WhatsApp number, handling real customer orders in Dehradun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">JUNAID<span>.dev</span></div>
+    <div class="f-links">
+      <a href="https://github.com/">GitHub</a>
+      <a href="https://wa.me/">WhatsApp</a>
+      <a href="mailto:">Email</a>
+    </div>
+  </div>
+  <div class="wrap"><p class="copy">Based in Dehradun, Uttarakhand · AI WhatsApp automation for local businesses</p></div>
+</footer>
+
+</body>
+</html>
